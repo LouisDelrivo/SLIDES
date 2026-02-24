@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SYNAPSEAR — Pitch Deck Pre-Seed 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --blue:    #3B82F6;
+  --blue-d:  #1D4ED8;
+  --blue-l:  #60A5FA;
+  --violet:  #7C3AED;
+  --violet-l:#A78BFA;
+  --dark:    #07070E;
+  --dark2:   #0D0D1C;
+  --dark3:   #13132A;
+  --surface: #181830;
+  --border:  rgba(255,255,255,.07);
+  --text:    #E8E8F4;
+  --dim:     #6B6B9A;
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'DM Sans', sans-serif;
+  --display: 'Syne', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:var(--sans);}
+
+/* ── DECK WRAPPER ── */
+#deck{
+  width:100vw;height:100vh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+/* ── SLIDES ── */
+.slide{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  display:none;flex-direction:column;
+  background:var(--dark);
+  overflow:hidden;
+}
+.slide.active{display:flex;}
+
+/* ── SLIDE LAYOUT GRID ── */
+.s-full{padding:5vh 6vw;}
+.s-split{padding:0;display:grid;grid-template-columns:1fr 1fr;height:100%;}
+.s-col{padding:5vh 4vw;}
+.s-col--dark{background:var(--dark2);}
+.s-col--accent{background:linear-gradient(160deg,#0D1640 0%,#0D0D1C 100%);}
+
+/* ── GLOBAL BG ELEMENTS ── */
+.bg-grid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(59,130,246,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,.04) 1px, transparent 1px);
+  background-size:48px 48px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+}
+.bg-halo{
+  position:absolute;border-radius:50%;pointer-events:none;filter:blur(120px);opacity:.18;
+}
+.bg-halo--1{width:500px;height:500px;background:#3B82F6;top:-100px;right:-100px;}
+.bg-halo--2{width:400px;height:400px;background:#7C3AED;bottom:-80px;left:-80px;}
+.bg-halo--3{width:300px;height:300px;background:#1D4ED8;top:30%;left:30%;}
+
+/* ── SLIDE HEADER ── */
+.slide-label{
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:.6rem;
+  display:flex;align-items:center;gap:.5rem;
+}
+.slide-label::before{content:'';display:inline-block;width:20px;height:1px;background:var(--blue);}
+.slide-num{
+  position:absolute;top:2.2rem;right:2.5rem;
+  font-family:var(--mono);font-size:.7rem;color:var(--dim);letter-spacing:.1em;
+}
+
+/* ── LOGO ── */
+.logo-mark{
+  position:absolute;top:1.8rem;left:2.5rem;
+  display:flex;align-items:center;gap:.5rem;
+  font-family:var(--display);font-size:.9rem;font-weight:800;letter-spacing:.06em;color:#fff;
+}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet-l));}
+
+/* ── TYPOGRAPHY ── */
+.title-xl{font-family:var(--display);font-size:clamp(2rem,4.5vw,3.8rem);font-weight:800;line-height:1.05;letter-spacing:-.025em;color:#fff;}
+.title-lg{font-family:var(--display);font-size:clamp(1.6rem,3.2vw,2.8rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;}
+.title-md{font-family:var(--display);font-size:clamp(1.1rem,2vw,1.7rem);font-weight:700;line-height:1.2;color:#fff;}
+.grad{background:linear-gradient(90deg,var(--blue-l),var(--violet-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.grad-r{background:linear-gradient(90deg,var(--violet-l),var(--blue-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.body-lg{font-size:.95rem;line-height:1.75;color:#9898C0;font-weight:300;}
+.body-md{font-size:.85rem;line-height:1.7;color:#9898C0;font-weight:300;}
+.mono-tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;}
+.caption{font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);}
+
+/* ── DIVIDER ── */
+.div-line{height:1px;background:var(--border);margin:1.2rem 0;}
+
+/* ── PILL TAG ── */
+.pill{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);
+  color:var(--blue-l);font-family:var(--mono);font-size:.65rem;font-weight:600;
+  letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border-radius:99px;
+}
+.pill--violet{background:rgba(124,58,237,.1);border-color:rgba(124,58,237,.25);color:var(--violet-l);}
+.pill--green{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2);color:#6EE7B7;}
+.pill--amber{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);color:#FCD34D;}
+.pill--red{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.2);color:#FCA5A5;}
+
+/* ── STAT BLOCK ── */
+.stat-grid{display:grid;gap:1.2rem;}
+.stat-grid--3{grid-template-columns:repeat(3,1fr);}
+.stat-grid--2{grid-template-columns:repeat(2,1fr);}
+.stat-box{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1.2rem 1.4rem;position:relative;overflow:hidden;
+}
+.stat-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),var(--violet));
+}
+.stat-val{font-family:var(--display);font-size:2.2rem;font-weight:800;color:#fff;line-height:1;}
+.stat-label{font-size:.75rem;color:var(--dim);margin-top:.35rem;line-height:1.4;}
+
+/* ── BULLET POINTS ── */
+.b-list{list-style:none;display:flex;flex-direction:column;gap:.6rem;}
+.b-list li{display:flex;gap:.7rem;align-items:flex-start;font-size:.85rem;color:#9898C0;line-height:1.65;}
+.b-list li::before{content:'→';color:var(--blue);flex-shrink:0;font-family:var(--mono);margin-top:.05rem;}
+.b-list li strong{color:#D0D0F0;font-weight:500;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1.2rem 1.4rem;
+}
+.card--highlight{border-color:rgba(59,130,246,.25);background:rgba(59,130,246,.06);}
+.card--danger{border-color:rgba(239,68,68,.2);background:rgba(239,68,68,.04);}
+.card--success{border-color:rgba(16,185,129,.2);background:rgba(16,185,129,.04);}
+
+/* ── COMPETITOR TABLE ── */
+.comp-table{width:100%;border-collapse:separate;border-spacing:0 4px;font-size:.78rem;}
+.comp-table thead th{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--dim);padding:.4rem .8rem;text-align:left;border-bottom:1px solid var(--border);
+}
+.comp-table tbody tr{background:var(--surface);}
+.comp-table tbody tr.highlight{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.15);}
+.comp-table tbody td{padding:.6rem .8rem;color:#9898C0;vertical-align:middle;}
+.comp-table tbody td:first-child{color:#D0D0F0;font-weight:500;}
+.comp-table tbody td:last-child{font-family:var(--mono);font-size:.7rem;}
+.comp-table tbody tr td:first-child{border-radius:6px 0 0 6px;}
+.comp-table tbody tr td:last-child{border-radius:0 6px 6px 0;}
+
+/* ── FUNNEL ── */
+.funnel{display:flex;flex-direction:column;gap:.5rem;}
+.funnel-step{
+  display:grid;grid-template-columns:24px 1fr auto;
+  align-items:center;gap:.8rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:.7rem 1rem;
+}
+.funnel-step.active-step{border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.07);}
+.funnel-n{font-family:var(--mono);font-size:.65rem;font-weight:600;color:var(--blue);letter-spacing:.06em;}
+.funnel-label{font-size:.82rem;color:#D0D0F0;font-weight:500;}
+.funnel-sub{font-size:.72rem;color:var(--dim);}
+.funnel-kpi{font-family:var(--display);font-size:.8rem;font-weight:700;color:var(--blue-l);text-align:right;white-space:nowrap;}
+
+/* ── MATRIX ── */
+.matrix-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+.matrix-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem 1.3rem;
+  position:relative;overflow:hidden;
+}
+.matrix-item::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--blue),transparent);
+}
+.matrix-num{font-family:var(--mono);font-size:.65rem;color:var(--blue);letter-spacing:.12em;margin-bottom:.5rem;}
+.matrix-title{font-family:var(--display);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.4rem;}
+.matrix-body{font-size:.78rem;color:#9898C0;line-height:1.6;}
+
+/* ── TIMELINE ── */
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:grid;grid-template-columns:110px 1px 1fr;gap:0 1rem;padding:.5rem 0;}
+.tl-date{font-family:var(--mono);font-size:.65rem;color:var(--dim);letter-spacing:.08em;padding-top:.1rem;text-align:right;}
+.tl-line{width:1px;background:var(--border);position:relative;}
+.tl-line::before{content:'';position:absolute;top:4px;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--blue);}
+.tl-content{padding-bottom:1.2rem;}
+.tl-phase{font-family:var(--display);font-size:.88rem;font-weight:700;color:#fff;margin-bottom:.25rem;}
+.tl-body{font-size:.78rem;color:#9898C0;line-height:1.6;}
+
+/* ── SCORING TABLE ── */
+.score-table{width:100%;border-collapse:separate;border-spacing:0 3px;}
+.score-table td{padding:.55rem .9rem;background:var(--surface);font-size:.82rem;color:#9898C0;}
+.score-table td:first-child{border-radius:6px 0 0 6px;color:#D0D0F0;font-size:.8rem;}
+.score-table td:last-child{border-radius:0 6px 6px 0;font-family:var(--display);font-weight:700;color:var(--blue-l);text-align:right;}
+.score-table tr.vip td{background:rgba(59,130,246,.1);}
+.score-table tr.vip td:first-child{color:#fff;}
+.score-table tr.vip td:last-child{color:#fff;}
+
+/* ── LTV TABLE ── */
+.ltv-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.65rem 1rem;background:var(--surface);border-radius:6px;margin-bottom:.35rem;
+  font-size:.82rem;color:#9898C0;
+}
+.ltv-row:last-child{margin-bottom:0;}
+.ltv-row strong{color:#D0D0F0;font-weight:500;}
+.ltv-row .val{font-family:var(--display);font-weight:700;color:var(--blue-l);}
+.ltv-row.total{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);}
+.ltv-row.total .val{color:#fff;font-size:1.1rem;}
+
+/* ── MOAT VISUAL ── */
+.moat-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+.moat-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.4rem;
+}
+.moat-icon{font-size:1.4rem;}
+.moat-title{font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;}
+.moat-body{font-size:.75rem;color:#9898C0;line-height:1.6;}
+
+/* ── PROGRESS BAR ── */
+.prog-bar{height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-top:.5rem;}
+.prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--violet-l));}
+
+/* ── BOTTOM NAV ── */
+#nav{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:.6rem;
+  background:rgba(13,13,28,.9);border:1px solid var(--border);
+  backdrop-filter:blur(12px);border-radius:99px;padding:.5rem .9rem;
+  z-index:1000;
+}
+#nav button{
+  width:32px;height:32px;border-radius:50%;border:none;
+  background:transparent;color:var(--dim);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:.15s;
+}
+#nav button:hover{background:var(--surface);color:#fff;}
+#nav .nav-progress{
+  display:flex;gap:4px;align-items:center;
+  padding:0 .4rem;
+}
+#nav .nav-dot{
+  width:5px;height:5px;border-radius:50%;background:var(--border);
+  transition:.2s;cursor:pointer;
+}
+#nav .nav-dot.on{background:var(--blue);width:14px;border-radius:99px;}
+#nav .nav-label{
+  font-family:var(--mono);font-size:.62rem;color:var(--dim);
+  letter-spacing:.08em;padding:0 .4rem;border-left:1px solid var(--border);white-space:nowrap;
+}
+
+/* ── ANIMATIONS ── */
+.slide.active .anim{animation:fadeUp .45s ease forwards;}
+.slide.active .anim-d1{animation-delay:.1s;opacity:0;}
+.slide.active .anim-d2{animation-delay:.2s;opacity:0;}
+.slide.active .anim-d3{animation-delay:.32s;opacity:0;}
+.slide.active .anim-d4{animation-delay:.44s;opacity:0;}
+.slide.active .anim-d5{animation-delay:.56s;opacity:0;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ── KEYBOARD HINT ── */
+#hint{
+  position:fixed;bottom:1.5rem;right:2rem;
+  font-family:var(--mono);font-size:.6rem;color:var(--dim);letter-spacing:.08em;
+  opacity:.5;
+}
+
+/* ══ SLIDE-SPECIFIC STYLES ══════════════════════════════════ */
+
+/* S1 Cover */
+.s1-tagline{
+  font-family:var(--mono);font-size:.75rem;color:var(--blue-l);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.s1-tagline::after{content:'';flex:1;height:1px;background:rgba(59,130,246,.25);}
+.s1-traction{
+  display:flex;gap:2rem;margin-top:2rem;padding-top:1.5rem;
+  border-top:1px solid var(--border);
+}
+.s1-kpi{display:flex;flex-direction:column;gap:.2rem;}
+.s1-kpi-val{font-family:var(--display);font-size:1.6rem;font-weight:800;color:#fff;}
+.s1-kpi-label{font-size:.72rem;color:var(--dim);}
+
+/* S3 Competitor split */
+.camp{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:1.2rem;margin-bottom:.8rem;
+}
+.camp-title{font-family:var(--display);font-size:.9rem;font-weight:700;margin-bottom:.6rem;}
+.camp-row{display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.4rem;font-size:.8rem;color:#9898C0;}
+.camp-row span:first-child{font-family:var(--mono);font-size:.65rem;flex-shrink:0;padding-top:.1rem;}
+
+/* S5 TAM circles */
+.tam-visual{
+  display:flex;flex-direction:column;gap:1rem;align-items:stretch;
+}
+.tam-row{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:.9rem 1.2rem;display:grid;grid-template-columns:60px 1fr auto;
+  align-items:center;gap:1rem;
+}
+.tam-row:nth-child(1){border-color:rgba(255,255,255,.1);}
+.tam-row:nth-child(2){border-color:rgba(59,130,246,.2);background:rgba(59,130,246,.05);}
+.tam-row:nth-child(3){border-color:rgba(124,58,237,.25);background:rgba(124,58,237,.06);}
+.tam-tag{font-family:var(--display);font-size:.85rem;font-weight:800;color:var(--dim);}
+.tam-desc{font-size:.78rem;color:#9898C0;line-height:1.5;}
+.tam-val{font-family:var(--display);font-size:1.1rem;font-weight:800;color:#fff;text-align:right;white-space:nowrap;}
+
+/* S6 matrix highlight row */
+.pos-table{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:.75rem;}
+.pos-table thead th{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);padding:.4rem .6rem;text-align:center;border-bottom:1px solid var(--border);
+}
+.pos-table thead th:first-child{text-align:left;}
+.pos-table tbody td{padding:.55rem .6rem;background:var(--surface);text-align:center;color:var(--dim);}
+.pos-table tbody td:first-child{text-align:left;color:#D0D0F0;font-size:.78rem;}
+.pos-table tbody tr.syn td{background:rgba(59,130,246,.1);border-top:1px solid rgba(59,130,246,.2);border-bottom:1px solid rgba(59,130,246,.2);}
+.pos-table tbody tr.syn td:first-child{color:#fff;font-weight:600;border-left:2px solid var(--blue);border-radius:6px 0 0 6px;}
+.pos-table tbody tr.syn td:last-child{border-radius:0 6px 6px 0;}
+.pos-table tbody tr td:first-child{border-radius:6px 0 0 6px;}
+.pos-table tbody tr td:last-child{border-radius:0 6px 6px 0;}
+.yes{color:#34D399;font-weight:700;}
+.no{color:#6B6B9A;}
+.part{color:#FBBF24;}
+
+/* S10 Stack */
+.stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;}
+.stack-item{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;
+  padding:.9rem 1rem;display:flex;gap:.8rem;align-items:flex-start;
+}
+.stack-icon{font-size:1.3rem;flex-shrink:0;}
+.stack-name{font-family:var(--display);font-size:.82rem;font-weight:700;color:#fff;margin-bottom:.2rem;}
+.stack-desc{font-size:.72rem;color:var(--dim);line-height:1.5;}
+
+/* S11 Moat */
+.moat-big{
+  background:rgba(59,130,246,.05);border:1px solid rgba(59,130,246,.15);
+  border-radius:12px;padding:1.2rem 1.4rem;
+}
+
+/* S15 CTA */
+.cta-box{
+  background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(124,58,237,.1));
+  border:1px solid rgba(59,130,246,.25);border-radius:14px;
+  padding:2rem 2.4rem;text-align:center;margin-top:1.5rem;
+}
+</style>
+</head>
+<body>
+
+<div id="deck">
+
+<!-- ══════════════ SLIDE 1 — COVER ══════════════ -->
+<div class="slide active" id="s1">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--1"></div>
+  <div class="bg-halo bg-halo--2"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">01 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;max-width:780px;">
+    <div class="s1-tagline anim anim-d1">Pre-Seed 2026 · Test clinique MVP validé</div>
+    <h1 class="title-xl anim anim-d2">
+      Sanctuariser<br/>l'attention des<br/><span class="grad">travailleurs du savoir.</span>
+    </h1>
+    <div class="div-line anim anim-d3" style="margin:1.4rem 0;"></div>
+    <p class="body-lg anim anim-d3" style="max-width:560px;">
+      SYNAPSEAR est le <strong style="color:#D0D0F0">1er écouteur neuro-adaptatif en boucle fermée.</strong><br/>
+      Plus qu'un produit hardware, une infrastructure d'acquisition data ultra-rentable.
+    </p>
+    <div class="s1-traction anim anim-d4">
+      <div class="s1-kpi"><span class="s1-kpi-val">800</span><span class="s1-kpi-label">Inscrits qualifiés</span></div>
+      <div class="s1-kpi"><span class="s1-kpi-val">65</span><span class="s1-kpi-label">Acomptes versés</span></div>
+      <div class="s1-kpi"><span class="s1-kpi-val">8,1%</span><span class="s1-kpi-label">Taux de conversion</span></div>
+      <div class="s1-kpi"><span class="s1-kpi-val">349 €</span><span class="s1-kpi-label">Prix fondateur</span></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;right:5vw;top:50%;transform:translateY(-50%);opacity:.12;pointer-events:none;">
+    <svg width="320" height="320" viewBox="0 0 320 320">
+      <circle cx="160" cy="160" r="140" stroke="#60A5FA" stroke-width="1" fill="none" stroke-dasharray="4 8"/>
+      <circle cx="160" cy="160" r="100" stroke="#A78BFA" stroke-width="1" fill="none" stroke-dasharray="2 6"/>
+      <circle cx="160" cy="160" r="60" stroke="#60A5FA" stroke-width="1.5" fill="none"/>
+      <circle cx="160" cy="160" r="10" fill="#3B82F6" opacity=".6"/>
+    </svg>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 2 — PROBLÈME ══════════════ -->
+<div class="slide" id="s2">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--2" style="opacity:.12;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">02 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col s-col--dark" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">Le Problème</div>
+      <h2 class="title-lg anim anim-d2">Le Crash Cognitif :<br/><span class="grad">un coût invisible.</span></h2>
+      <p class="body-md anim anim-d3" style="margin-top:1rem;max-width:380px;">
+        Le full remote a saturé l'environnement du développeur senior. Le deep work est devenu la ressource la plus rare de l'économie numérique.
+      </p>
+      <div class="div-line anim anim-d3"></div>
+      <div class="card anim anim-d4" style="margin-top:.5rem;border-color:rgba(239,68,68,.2);background:rgba(239,68,68,.04);">
+        <div class="caption" style="color:#FCA5A5;margin-bottom:.8rem;">Persona · Hugo, 32 ans</div>
+        <div class="body-md">Dev senior full remote · <strong style="color:#D0D0F0">70k€/an</strong><br/>Subit la fatigue cognitive et le multitâche forcé.</div>
+      </div>
+    </div>
+
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+      <div class="stat-grid stat-grid--2 anim anim-d2">
+        <div class="stat-box">
+          <div class="stat-val grad-r">10–15</div>
+          <div class="stat-label">interruptions par jour en moyenne</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val grad">23 min</div>
+          <div class="stat-label">de rechargement cognitif après chaque alerte</div>
+        </div>
+      </div>
+      <div class="stat-box anim anim-d3" style="text-align:center;">
+        <div class="stat-val grad" style="font-size:2.8rem;">2–3 h</div>
+        <div class="stat-label" style="font-size:.82rem;">de production intellectuelle pure évaporées <strong style="color:#D0D0F0">quotidiennement</strong></div>
+      </div>
+      <div class="card anim anim-d4" style="border-color:rgba(59,130,246,.2);">
+        <div class="caption" style="margin-bottom:.5rem;color:var(--blue);">Le manque structurel</div>
+        <div class="body-md">Aucune technologie ne boucle la boucle entre <strong style="color:#D0D0F0">l'état biologique réel</strong> et l'environnement sonore.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 3 — CONCURRENCE ══════════════ -->
+<div class="slide" id="s3">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">03 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Paysage Concurrentiel</div>
+    <h2 class="title-lg anim anim-d2">Un marché <span class="grad">bipolaire et inefficace.</span></h2>
+    <p class="body-md anim anim-d2" style="margin:.6rem 0 1.4rem;max-width:600px;">Deux camps qui ne se parlent pas — laissant le besoin profond inassouvi.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.1fr;gap:1rem;" class="anim anim-d3">
+      <!-- Camp 1 -->
+      <div class="camp" style="border-color:rgba(251,191,36,.15);">
+        <div class="camp-title" style="color:#FCD34D;">🎧 Audio Premium</div>
+        <div class="caption" style="margin-bottom:.7rem;">Bose · Apple · Sony</div>
+        <div class="camp-row"><span style="color:#34D399;">✓</span><span>ANC best-in-class. Son Hi-Fi.</span></div>
+        <div class="camp-row"><span style="color:#F87171;">✗</span><span>Aveugles à l'état cognitif. Zéro adaptativité.</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:15%;background:linear-gradient(90deg,#FCD34D,transparent);"></div></div>
+        <div class="caption" style="margin-top:.4rem;color:#FCD34D;">Utilité cognitive : 15%</div>
+      </div>
+
+      <!-- Camp 2 -->
+      <div class="camp" style="border-color:rgba(239,68,68,.15);">
+        <div class="camp-title" style="color:#FCA5A5;">🧠 Neurotech & Software</div>
+        <div class="caption" style="margin-bottom:.7rem;">Neurable · Muse · Brain.fm</div>
+        <div class="camp-row"><span style="color:#34D399;">✓</span><span>Mesurent le cerveau ou diffusent de l'audio focus.</span></div>
+        <div class="camp-row"><span style="color:#F87171;">✗</span><span>Monitoring passif sans régulation. Formats encombrants.</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:40%;background:linear-gradient(90deg,#F87171,transparent);"></div></div>
+        <div class="caption" style="margin-top:.4rem;color:#FCA5A5;">Utilité cognitive : 40%</div>
+      </div>
+
+      <!-- SYNAPSEAR -->
+      <div class="camp" style="border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.06);">
+        <div class="camp-title" style="color:var(--blue-l);">⚡ SYNAPSEAR</div>
+        <div class="caption" style="margin-bottom:.7rem;color:var(--blue);">Boucle fermée in-ear</div>
+        <div class="camp-row"><span style="color:#34D399;">✓</span><span>Lit l'EEG en temps réel.</span></div>
+        <div class="camp-row"><span style="color:#34D399;">✓</span><span>Régule activement l'attention. In-ear discret. Edge.</span></div>
+        <div class="prog-bar"><div class="prog-fill" style="width:92%;"></div></div>
+        <div class="caption" style="margin-top:.4rem;color:var(--blue);">Utilité cognitive : 92%</div>
+      </div>
+    </div>
+
+    <!-- Competitor table -->
+    <div class="anim anim-d4" style="margin-top:1.2rem;overflow:hidden;">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Acteur</th><th>ANC</th><th>Lecture EEG</th><th>Régulation active</th><th>In-ear discret</th><th>Edge / Privacy</th><th>Prix</th><th>Menace</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Bose QC45 / Apple AirPods Pro</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="part">◑</td><td class="no">✗</td><td class="no">250–280€</td><td><span class="pill pill--amber">Moyenne</span></td></tr>
+          <tr><td>Neurable MW75</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">599€+</td><td><span class="pill pill--red">Forte</span></td></tr>
+          <tr><td>Muse S / Emotiv</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">299€</td><td><span class="pill">Faible</span></td></tr>
+          <tr><td>Brain.fm / Endel</td><td class="no">✗</td><td class="no">✗</td><td class="part">◑</td><td class="no">—</td><td class="no">Cloud</td><td class="no">7€/mois</td><td><span class="pill pill--amber">Moyenne</span></td></tr>
+          <tr class="highlight"><td><strong>SYNAPSEAR</strong></td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">349€</td><td><span class="pill pill--green">Leader</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 4 — SOLUTION ══════════════ -->
+<div class="slide" id="s4">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--1" style="opacity:.15;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">04 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">La Solution</div>
+      <h2 class="title-lg anim anim-d2">Premier in-ear<br/><span class="grad">neuro-adaptatif</span><br/>en boucle fermée.</h2>
+      <div class="div-line anim anim-d2"></div>
+      <ul class="b-list anim anim-d3">
+        <li><strong>Détection :</strong> Capteurs EEG intra-auriculaires + gyroscope IMU. Lecture temps réel de la charge cognitive.</li>
+        <li><strong>Génération :</strong> Audio adaptatif génératif modulé en &lt;2ms selon l'état neurophysiologique.</li>
+        <li><strong>Régulation :</strong> Ramène activement le cerveau en état de flow — pas juste mesurer.</li>
+        <li><strong>Edge Computing :</strong> Zéro donnée cérébrale transmise dans le cloud. Traitement 100% local.</li>
+      </ul>
+    </div>
+
+    <div class="s-col s-col--accent" style="display:flex;flex-direction:column;justify-content:center;gap:1.1rem;">
+      <div class="anim anim-d2">
+        <div class="caption" style="margin-bottom:.8rem;color:var(--blue);">La Promesse · Garantie 30 jours</div>
+        <div class="stat-grid" style="grid-template-columns:1fr;gap:.8rem;">
+          <div class="stat-box" style="display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;">
+            <div class="stat-val" style="font-size:2rem;">−43%</div>
+            <div class="stat-label">Temps de reconcentration post-interruption (22 min → 12,5 min)</div>
+          </div>
+          <div class="stat-box" style="display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;">
+            <div class="stat-val" style="font-size:2rem;color:var(--violet-l);">+30%</div>
+            <div class="stat-label">Temps de deep work quotidien par session</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card--highlight anim anim-d3" style="padding:1rem 1.2rem;">
+        <div class="caption" style="color:var(--blue);margin-bottom:.5rem;">Test clinique validé</div>
+        <div class="body-md">15 développeurs seniors testés en conditions réelles de télétravail. Protocole "Magicien d'Oz" — données mesurées, pas estimées.</div>
+      </div>
+
+      <div class="anim anim-d4" style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        <span class="pill pill--green">EEG in-ear</span>
+        <span class="pill">Gyroscope IMU</span>
+        <span class="pill pill--violet">Audio génératif</span>
+        <span class="pill pill--green">Edge computing</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 5 — MARCHÉ ══════════════ -->
+<div class="slide" id="s5">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--3" style="opacity:.1;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">05 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">Opportunité de Marché</div>
+      <h2 class="title-lg anim anim-d2">Convergence de<br/><span class="grad">trois marchés</span><br/>en forte croissance.</h2>
+      <div class="div-line anim anim-d2"></div>
+      <div class="b-list anim anim-d3">
+        <ul class="b-list">
+          <li>Neurotech consumer global : <strong>4,5 Md$</strong> · +19%/an</li>
+          <li>Marché casques premium : <strong>22 Md$</strong> · +8%/an</li>
+          <li>Outils productivité remote : <strong>58 Md$</strong> · +13%/an</li>
+        </ul>
+      </div>
+      <div class="card anim anim-d4" style="margin-top:1rem;border-color:rgba(59,130,246,.2);">
+        <div class="caption" style="color:var(--blue);margin-bottom:.4rem;">Fenêtre d'opportunité</div>
+        <div class="body-md"><strong style="color:#fff">18–24 mois</strong> avant qu'un acteur établi (Apple, Sony) intègre des capteurs EEG performants.</div>
+      </div>
+    </div>
+
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+      <div class="caption anim anim-d2" style="margin-bottom:.3rem;">TAM → SAM → SOM</div>
+      <div class="tam-visual anim anim-d3">
+        <div class="tam-row">
+          <div class="tam-tag" style="color:var(--dim);">TAM</div>
+          <div><div style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#D0D0F0;margin-bottom:.2rem;">Travailleurs du savoir mondiaux</div><div class="tam-desc">>500 M de personnes</div></div>
+          <div class="tam-val" style="color:var(--dim);">∞</div>
+        </div>
+        <div class="tam-row">
+          <div class="tam-tag" style="color:var(--blue-l);">SAM</div>
+          <div><div style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#D0D0F0;margin-bottom:.2rem;">Devs seniors & ingénieurs EU/NA</div><div class="tam-desc">~1,2 M professionnels · pénétration 8%</div></div>
+          <div class="tam-val" style="color:var(--blue-l);">~350 M€</div>
+        </div>
+        <div class="tam-row">
+          <div class="tam-tag" style="color:var(--violet-l);">SOM</div>
+          <div><div style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#D0D0F0;margin-bottom:.2rem;">500 premiers Fondateurs · An 1</div><div class="tam-desc">174,5k€ hardware + 72k€ ARR SaaS</div></div>
+          <div class="tam-val" style="color:var(--violet-l);">~246 K€</div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.3rem;" class="anim anim-d4">
+        <div class="card">
+          <div class="caption" style="margin-bottom:.3rem;">Marge brute hardware</div>
+          <div style="font-family:var(--display);font-size:1.4rem;font-weight:800;color:#fff;">~50%</div>
+        </div>
+        <div class="card">
+          <div class="caption" style="margin-bottom:.3rem;">SaaS optionnel</div>
+          <div style="font-family:var(--display);font-size:1.4rem;font-weight:800;color:var(--violet-l);">12€/mois</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 6 — POSITIONNEMENT ══════════════ -->
+<div class="slide" id="s6">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">06 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Matrice de Positionnement</div>
+    <h2 class="title-lg anim anim-d2">4 axes de différenciation.<br/><span class="grad">Notre barrière à l'entrée.</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.2rem;" class="anim anim-d3">
+      <div class="matrix-item">
+        <div class="matrix-num">AXE 01</div>
+        <div class="matrix-title">Régulation vs Monitoring</div>
+        <div class="matrix-body">Le seul acteur à <strong style="color:#D0D0F0">agir sur le signal neurophysiologique</strong>, pas seulement le mesurer. Neurable observe — SYNAPSEAR intervient.</div>
+      </div>
+      <div class="matrix-item" style="border-color:rgba(124,58,237,.2);">
+        <div class="matrix-num" style="color:var(--violet-l);">AXE 02</div>
+        <div class="matrix-title">Ergonomie In-ear</div>
+        <div class="matrix-body">La miniaturisation EEG en format discret. <strong style="color:#D0D0F0">Un dev en visio ne peut pas porter un casque Neurable.</strong> Nous sommes le seul acteur à avoir résolu ce problème.</div>
+      </div>
+      <div class="matrix-item" style="border-color:rgba(16,185,129,.15);">
+        <div class="matrix-num" style="color:#34D399;">AXE 03</div>
+        <div class="matrix-title">Souveraineté & Privacy</div>
+        <div class="matrix-body"><strong style="color:#D0D0F0">100% Edge Computing.</strong> Aucune donnée cérébrale dans le cloud. Argument critique post-AI Act et RGPD — hyper-différenciant auprès d'une cible tech.</div>
+      </div>
+      <div class="matrix-item" style="border-color:rgba(251,191,36,.15);">
+        <div class="matrix-num" style="color:#FCD34D;">AXE 04</div>
+        <div class="matrix-title">Positionnement Prix</div>
+        <div class="matrix-body"><strong style="color:#D0D0F0">349€ sans abonnement forcé.</strong> La moitié du prix Neurable (~599€). Le sweet spot entre accessibilité et positionnement premium.</div>
+      </div>
+    </div>
+
+    <div class="anim anim-d4" style="margin-top:1.2rem;overflow:hidden;">
+      <table class="pos-table">
+        <thead>
+          <tr><th>Fonctionnalité</th><th>Bose/Apple</th><th>Neurable</th><th>Brain.fm</th><th>Muse</th><th>SYNAPSEAR</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lecture EEG</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr><td>Régulation active</td><td class="no">✗</td><td class="no">✗</td><td class="part">◑</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td>Format in-ear discret</td><td class="part">◑</td><td class="no">✗</td><td class="no">—</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td>Edge computing</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✓</td></tr>
+          <tr><td>Prix < 400€</td><td class="part">◑</td><td class="no">✗</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+          <tr class="syn"><td>Score global</td><td>1/5</td><td>2/5</td><td>1,5/5</td><td>1,5/5</td><td class="yes">5/5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 7 — ACQUISITION ══════════════ -->
+<div class="slide" id="s7">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--1" style="opacity:.1;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">07 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col s-col--dark" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">Stratégie Go-To-Market</div>
+      <h2 class="title-lg anim anim-d2">Acquisition<br/><span class="grad">100% organique.</span></h2>
+      <p class="body-md anim anim-d3" style="margin:1rem 0;">Zéro dépendance aux régies publicitaires Meta/Google. La data et le contenu construisent notre audience.</p>
+      <div class="card card--highlight anim anim-d4">
+        <div class="caption" style="color:var(--blue);margin-bottom:.5rem;">Le concept viral · "Datadog de l'Esprit"</div>
+        <div class="body-md">Un dashboard cognitif animé en hero header — traduit un phénomène neurologique invisible dans le <strong style="color:#D0D0F0">langage exact du développeur</strong>. Conçu pour le partage organique.</div>
+      </div>
+    </div>
+
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+      <div class="anim anim-d2">
+        <div class="caption" style="margin-bottom:.8rem;color:var(--blue);">Canaux ATTRACT</div>
+        <ul class="b-list">
+          <li>Contenu SEO ciblé : productivité dev, deep work, télétravail</li>
+          <li>Posts data-driven LinkedIn & X — stats chiffrées, études</li>
+          <li>Niches expertes : <strong>Hacker News · r/programming · Dev.to</strong></li>
+          <li>Hero dashboard animé — viralité organique maximale</li>
+        </ul>
+      </div>
+      <div class="div-line"></div>
+      <div class="anim anim-d3">
+        <div class="caption" style="margin-bottom:.8rem;color:var(--violet-l);">Stack d'acquisition</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+          <span class="pill pill--violet">SEO / Content</span>
+          <span class="pill">LinkedIn</span>
+          <span class="pill">Hacker News</span>
+          <span class="pill pill--violet">Dev.to</span>
+          <span class="pill">X / Twitter</span>
+          <span class="pill pill--green">0€ paid media</span>
+        </div>
+      </div>
+      <div class="stat-box anim anim-d4" style="margin-top:.5rem;">
+        <div class="stat-val" style="font-size:1.5rem;color:var(--blue-l);">< 15 €</div>
+        <div class="stat-label">CAC blended estimé · vs 80–150€ standard SaaS</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 8 — FUNNEL ══════════════ -->
+<div class="slide" id="s8">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">08 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Funnel Analytics</div>
+    <h2 class="title-lg anim anim-d2">De l'audience à la transaction.<br/><span class="grad">Chaque étape mesurée.</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.2rem;" class="anim anim-d3">
+      <div class="funnel">
+        <div class="funnel-step">
+          <div class="funnel-n">01</div>
+          <div><div class="funnel-label">Découverte · Trafic</div><div class="funnel-sub">SEO, LinkedIn, communautés dev</div></div>
+          <div class="funnel-kpi">3 000 visites/mois</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">02</div>
+          <div><div class="funnel-label">Intérêt · Lead Gen</div><div class="funnel-sub">Outil "Calculez vos heures perdues" — zéro friction</div></div>
+          <div class="funnel-kpi">> 8% inscription</div>
+        </div>
+        <div class="funnel-step">
+          <div class="funnel-n">03</div>
+          <div><div class="funnel-label">Considération · Nurturing</div><div class="funnel-sub">Séquence email 21 jours — preuves cliniques</div></div>
+          <div class="funnel-kpi">> 45% open rate</div>
+        </div>
+        <div class="funnel-step active-step">
+          <div class="funnel-n">04</div>
+          <div><div class="funnel-label">Conversion · Close</div><div class="funnel-sub">Acompte Fondateur 50€ via Stripe — haute intention</div></div>
+          <div class="funnel-kpi">> 10% conversion</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card card--success anim anim-d3">
+          <div class="caption" style="color:#34D399;margin-bottom:.6rem;">✓ Validation actuelle · Smoke test</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+            <div><div style="font-family:var(--display);font-size:1.6rem;font-weight:800;color:#fff;">800</div><div class="stat-label">Inscrits qualifiés</div></div>
+            <div><div style="font-family:var(--display);font-size:1.6rem;font-weight:800;color:#34D399;">65</div><div class="stat-label">Acomptes versés</div></div>
+          </div>
+        </div>
+        <div class="stat-box" style="text-align:center;">
+          <div class="stat-val" style="font-size:2.4rem;">8,1%</div>
+          <div class="stat-label">Taux de conversion réel actuel<br/><span style="color:var(--blue-l);">Objectif cible : 10%</span></div>
+        </div>
+        <div class="card">
+          <div class="caption" style="margin-bottom:.4rem;">Filtre haute intention</div>
+          <div class="body-md">L'acompte 50€ sur Stripe n'est pas une friction — c'est un signal de sélection. Il garantit la qualité de la liste fondateurs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 9 — LEAD SCORING ══════════════ -->
+<div class="slide" id="s9">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--2" style="opacity:.1;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">09 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">Nurturing & Lead Intelligence</div>
+      <h2 class="title-lg anim anim-d2">Ciblage comportemental<br/><span class="grad">temps réel.</span></h2>
+      <div class="div-line anim anim-d2"></div>
+      <div class="anim anim-d3">
+        <div class="caption" style="margin-bottom:.8rem;">Séquence nurturing · 21 jours · Brevo</div>
+        <div style="display:flex;flex-direction:column;gap:.4rem;">
+          <div style="display:grid;grid-template-columns:50px 1fr;gap:.6rem;align-items:center;">
+            <span class="mono-tag" style="color:var(--blue);">J+0</span><span class="body-md">Contexte + problème — bienvenue</span>
+          </div>
+          <div style="display:grid;grid-template-columns:50px 1fr;gap:.6rem;align-items:center;">
+            <span class="mono-tag" style="color:var(--blue);">J+3</span><span class="body-md">Preuves cliniques : 22 min → 12,5 min</span>
+          </div>
+          <div style="display:grid;grid-template-columns:50px 1fr;gap:.6rem;align-items:center;">
+            <span class="mono-tag" style="color:var(--blue);">J+7</span><span class="body-md">La technologie : EEG, edge computing</span>
+          </div>
+          <div style="display:grid;grid-template-columns:50px 1fr;gap:.6rem;align-items:center;">
+            <span class="mono-tag" style="color:var(--blue);">J+14</span><span class="body-md">ROI fondateur — 65 déjà convertis</span>
+          </div>
+          <div style="display:grid;grid-template-columns:50px 1fr;gap:.6rem;align-items:center;">
+            <span class="mono-tag" style="color:var(--violet-l);">J+21</span><span class="body-md">Dernière chance — fermeture accès fondateur</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-col s-col--accent" style="display:flex;flex-direction:column;justify-content:center;gap:1.2rem;">
+      <div class="anim anim-d2">
+        <div class="caption" style="margin-bottom:.8rem;color:var(--blue);">Lead Scoring dynamique</div>
+        <table class="score-table">
+          <tr><td>Inscription waitlist</td><td>+10 pts</td></tr>
+          <tr><td>Email ouvert</td><td>+5 pts</td></tr>
+          <tr><td>Clic sur lien</td><td>+15 pts</td></tr>
+          <tr><td>Visite page Prix</td><td>+20 pts</td></tr>
+          <tr class="vip"><td>🎯 Acompte versé 50€</td><td>Score 100 → Fondateur VIP</td></tr>
+        </table>
+      </div>
+      <div class="div-line"></div>
+      <div class="anim anim-d3">
+        <div class="caption" style="margin-bottom:.6rem;color:var(--violet-l);">Itération continue</div>
+        <ul class="b-list">
+          <li>A/B testing permanent sur les objets d'emails</li>
+          <li>Segmentation stricte : Manager vs Dev senior</li>
+          <li>Recalibration mensuelle du scoring</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 10 — STACK DATA ══════════════ -->
+<div class="slide" id="s10">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">10 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Infrastructure Data</div>
+    <h2 class="title-lg anim anim-d2">Stack "No-Code" agile,<br/><span class="grad">scalable et souverain.</span></h2>
+    <p class="body-md anim anim-d2" style="margin:.5rem 0 1.2rem;max-width:580px;">Collecter de la first-party data avec zéro friction technique initiale — tout en préparant la migration CRM pour le Seed.</p>
+
+    <div class="stack-grid anim anim-d3">
+      <div class="stack-item">
+        <div class="stack-icon">📋</div>
+        <div><div class="stack-name">Google Forms & Sheets</div><div class="stack-desc">Collecte des leads · base de données brute · first-party zéro friction</div></div>
+      </div>
+      <div class="stack-item" style="border-color:rgba(59,130,246,.2);">
+        <div class="stack-icon">💳</div>
+        <div><div class="stack-name">Stripe</div><div class="stack-desc">Paiements + webhooks transactionnels → sync Brevo via Zapier</div></div>
+      </div>
+      <div class="stack-item" style="border-color:rgba(124,58,237,.2);">
+        <div class="stack-icon">📧</div>
+        <div><div class="stack-name">Brevo</div><div class="stack-desc">CRM central + marketing automation · stockage EU · RGPD natif</div></div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-icon">⚡</div>
+        <div><div class="stack-name">Zapier</div><div class="stack-desc">Liant d'intégration · synchronisation temps réel entre tous les outils</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;" class="anim anim-d4">
+      <div class="card" style="border-color:rgba(16,185,129,.15);">
+        <div class="caption" style="color:#34D399;margin-bottom:.5rem;">Gouvernance RGPD</div>
+        <ul class="b-list">
+          <li>Validation email à l'inscription</li>
+          <li>Déduplication hebdomadaire Sheets</li>
+          <li>Nettoyage inactifs à J+30</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(59,130,246,.15);">
+        <div class="caption" style="color:var(--blue);margin-bottom:.5rem;">Roadmap Seed</div>
+        <ul class="b-list">
+          <li>Migration vers <strong>HubSpot / Attio</strong></li>
+          <li>Intégration GA4 + Hotjar</li>
+          <li>BI via Metabase ou Notion</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 11 — MOAT ══════════════ -->
+<div class="slide" id="s11">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--1" style="opacity:.15;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">11 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">L'Avantage Concurrentiel</div>
+      <h2 class="title-lg anim anim-d2">L'actif propriétaire<br/><span class="grad">impossible à acheter.</span></h2>
+      <div class="div-line anim anim-d2"></div>
+      <div class="moat-big anim anim-d3">
+        <div class="caption" style="color:var(--blue);margin-bottom:.5rem;">Actif Data First-Party</div>
+        <p class="body-md">800 développeurs seniors hyper-qualifiés, segmentés et engagés, construits pour <strong style="color:#fff">0€ de budget média.</strong> Une liste qu'aucun concurrent ne peut acheter sur le marché.</p>
+      </div>
+      <div class="moat-big anim anim-d4" style="margin-top:.8rem;border-color:rgba(124,58,237,.2);background:rgba(124,58,237,.05);">
+        <div class="caption" style="color:var(--violet-l);margin-bottom:.5rem;">Actif Produit · Effet de réseau data</div>
+        <p class="body-md">Chaque minute d'utilisation génère des insights cognitifs in-ear <strong style="color:#fff">propriétaires et exclusifs.</strong> L'algorithme s'améliore continuellement — créant un switching cost technologique massif.</p>
+      </div>
+    </div>
+
+    <div class="s-col s-col--accent" style="display:flex;flex-direction:column;justify-content:center;gap:.8rem;">
+      <div class="anim anim-d2">
+        <div class="caption" style="margin-bottom:.8rem;">4 lignes de défense</div>
+        <div class="moat-grid">
+          <div class="moat-item">
+            <div class="moat-icon">🔒</div>
+            <div class="moat-title">Brevet défensif</div>
+            <div class="moat-body">Méthode de filtrage IMU + boucle de régulation active. Déposé avant le Seed.</div>
+          </div>
+          <div class="moat-item">
+            <div class="moat-icon">🧬</div>
+            <div class="moat-title">Données cliniques</div>
+            <div class="moat-body">Algorithme entraîné sur 15 devs testés. Données exclusives non-reproductibles.</div>
+          </div>
+          <div class="moat-item">
+            <div class="moat-icon">👥</div>
+            <div class="moat-title">Communauté fondateurs</div>
+            <div class="moat-body">Programme de feedback liant émotionnellement et techniquement l'utilisateur.</div>
+          </div>
+          <div class="moat-item">
+            <div class="moat-icon">⏱️</div>
+            <div class="moat-title">First-mover</div>
+            <div class="moat-body">18–24 mois d'avance sur la miniaturisation EEG in-ear grand public.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 12 — UNIT ECONOMICS ══════════════ -->
+<div class="slide" id="s12">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">12 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Unit Economics</div>
+    <h2 class="title-lg anim anim-d2">Une économie unitaire<br/><span class="grad">exceptionnelle dès l'An 1.</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-top:1.2rem;" class="anim anim-d3">
+      <div>
+        <div class="caption" style="margin-bottom:.8rem;">Coût d'acquisition · CAC</div>
+        <div class="stat-box" style="text-align:center;padding:1.4rem;">
+          <div class="stat-val" style="font-size:2.8rem;color:var(--blue-l);">< 15 €</div>
+          <div class="stat-label">Grâce au moteur 100% Inbound<br/><span style="color:#34D399;">vs 80–150€ standard SaaS</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="caption" style="margin-bottom:.8rem;">Valeur Vie Client · LTV</div>
+        <div style="display:flex;flex-direction:column;gap:.3rem;">
+          <div class="ltv-row"><strong>Hardware (marge ~50%)</strong><span class="val">349 €</span></div>
+          <div class="ltv-row"><strong>SaaS 11 mois × 12€</strong><span class="val">+132 €</span></div>
+          <div class="ltv-row total"><strong>LTV totale</strong><span class="val">~480 €</span></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="caption" style="margin-bottom:.8rem;">Le ratio clé</div>
+        <div class="stat-box" style="text-align:center;padding:1.4rem;border-color:rgba(59,130,246,.3);">
+          <div style="font-family:var(--mono);font-size:.65rem;color:var(--blue);letter-spacing:.12em;margin-bottom:.4rem;">LTV / CAC</div>
+          <div class="stat-val" style="font-size:3rem;">30x</div>
+          <div class="stat-label" style="color:var(--blue-l);">Standard exceptionnel<br/>Hardware+SaaS</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;" class="anim anim-d4">
+      <div class="card card--highlight">
+        <div class="caption" style="color:var(--blue);margin-bottom:.5rem;">Upside SaaS · "Analytics Cognitifs"</div>
+        <p class="body-md">Abonnement optionnel 12€/mois : reporting analytique avancé + protocoles de neuro-entraînement personnalisés.</p>
+      </div>
+      <div class="card">
+        <div class="caption" style="margin-bottom:.5rem;">Cibles An 1 · SOM</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.3rem;">
+          <div><div style="font-family:var(--display);font-size:1.2rem;font-weight:800;color:#fff;">174 500€</div><div class="caption">Revenus hardware</div></div>
+          <div><div style="font-family:var(--display);font-size:1.2rem;font-weight:800;color:var(--violet-l);">72 000€</div><div class="caption">ARR SaaS</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 13 — DÉFENSIBILITÉ ══════════════ -->
+<div class="slide" id="s13">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--2" style="opacity:.12;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">13 / 15</div>
+
+  <div class="s-split">
+    <div class="s-col s-col--dark" style="display:flex;flex-direction:column;justify-content:center;">
+      <div class="slide-label anim anim-d1">Risques & Défensibilité</div>
+      <h2 class="title-lg anim anim-d2">La fenêtre de tir.<br/><span class="grad">18–24 mois.</span></h2>
+      <p class="body-md anim anim-d3" style="margin:1rem 0;max-width:360px;">Avant qu'un acteur établi (Apple, Sony) intègre des capteurs EEG performants dans un produit grand public.</p>
+      <div class="card anim anim-d4" style="border-color:rgba(251,191,36,.2);background:rgba(251,191,36,.04);">
+        <div class="caption" style="color:#FCD34D;margin-bottom:.4rem;">⚠️ Risque principal</div>
+        <div class="body-md">Apple lance des AirPods avec EEG passif d'ici 2027–2028. Notre réponse : brevet déposé + 2 ans d'avance algorithmique + communauté fondateurs.</div>
+      </div>
+    </div>
+
+    <div class="s-col" style="display:flex;flex-direction:column;justify-content:center;gap:1rem;">
+      <div class="anim anim-d2">
+        <div class="caption" style="margin-bottom:.8rem;">Matrice risques / réponses</div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;">
+          <div class="card" style="border-color:rgba(239,68,68,.15);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+              <span style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#fff;">Apple · EEG AirPods</span>
+              <span class="pill pill--red">Forte</span>
+            </div>
+            <div class="body-md">Brevet défensif + communauté fondateurs + 2 ans d'avance algo</div>
+          </div>
+          <div class="card" style="border-color:rgba(251,191,36,.15);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+              <span style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#fff;">Neurable · version in-ear</span>
+              <span class="pill pill--amber">Moyenne</span>
+            </div>
+            <div class="body-md">Données cliniques exclusives + switching cost élevé + prix</div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.4rem;">
+              <span style="font-family:var(--display);font-size:.82rem;font-weight:700;color:#fff;">Nouveau entrant VC-backed</span>
+              <span class="pill">Faible</span>
+            </div>
+            <div class="body-md">First-mover + brevet méthode filtrage + base fondateurs engagée</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 14 — ROADMAP ══════════════ -->
+<div class="slide" id="s14">
+  <div class="bg-grid"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">14 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;">
+    <div class="slide-label anim anim-d1">Roadmap Opérationnelle</div>
+    <h2 class="title-lg anim anim-d2">De la validation MVP<br/><span class="grad">à la domination du segment.</span></h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.2rem;margin-top:1.4rem;" class="anim anim-d3">
+      <div class="card card--highlight" style="position:relative;">
+        <div style="position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--violet));border-radius:2px;"></div>
+        <div class="pill" style="margin-bottom:.8rem;">Phase 1 · Actuel</div>
+        <div style="font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.6rem;">Pre-Seed · Validation</div>
+        <ul class="b-list">
+          <li>Validation clinique MVP in-ear</li>
+          <li>Smoke test : <strong>800 leads / 65 acheteurs</strong></li>
+          <li>Site live + emails nurturing opérationnels</li>
+          <li>Stack no-code actif (Brevo + Stripe + Sheets)</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="pill pill--violet" style="margin-bottom:.8rem;">Phase 2 · Q3/Q4 2026</div>
+        <div style="font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.6rem;">Seed · Conversion</div>
+        <ul class="b-list">
+          <li>500 Fondateurs convertis (SOM)</li>
+          <li>Migration CRM → HubSpot / Attio</li>
+          <li>Intégration GA4 + Hotjar</li>
+          <li>Dépôt brevet défensif</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="pill pill--green" style="margin-bottom:.8rem;">Phase 3 · 2027</div>
+        <div style="font-family:var(--display);font-size:.9rem;font-weight:700;color:#fff;margin-bottom:.6rem;">Série A · Scale</div>
+        <ul class="b-list">
+          <li>Lancement grand public</li>
+          <li>Growth Lead recruté</li>
+          <li>Industrialisation framework acquisition</li>
+          <li>Expansion : Data Scientists, Traders, Ingénieurs IA</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:1rem;" class="anim anim-d4">
+      <div class="stat-box"><div class="stat-val" style="font-size:1.3rem;">Q2 2026</div><div class="stat-label">Brevet déposé</div></div>
+      <div class="stat-box"><div class="stat-val" style="font-size:1.3rem;">Q3 2026</div><div class="stat-label">500 fondateurs</div></div>
+      <div class="stat-box"><div class="stat-val" style="font-size:1.3rem;">Q4 2026</div><div class="stat-label">Unités fabriquées</div></div>
+      <div class="stat-box"><div class="stat-val" style="font-size:1.3rem;color:var(--violet-l);">2027</div><div class="stat-label">Lancement public</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ SLIDE 15 — CONCLUSION ══════════════ -->
+<div class="slide" id="s15">
+  <div class="bg-grid"></div>
+  <div class="bg-halo bg-halo--1" style="opacity:.2;"></div>
+  <div class="bg-halo bg-halo--2" style="opacity:.15;"></div>
+  <div class="logo-mark"><span class="logo-dot"></span>SYNAPSEAR</div>
+  <div class="slide-num">15 / 15</div>
+
+  <div class="s-full" style="display:flex;flex-direction:column;justify-content:center;height:100%;max-width:840px;">
+    <div class="slide-label anim anim-d1">Conclusion & Opportunité</div>
+    <h1 class="title-xl anim anim-d2">Reprenez le contrôle<br/>du <span class="grad">temps de cerveau.</span></h1>
+    <div class="div-line anim anim-d2" style="margin:1.4rem 0;"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;" class="anim anim-d3">
+      <div class="card" style="border-color:rgba(239,68,68,.15);">
+        <div class="caption" style="color:#FCA5A5;margin-bottom:.5rem;">Le Problème</div>
+        <p class="body-md">Un deep work brisé. <strong style="color:#D0D0F0">23 min perdues</strong> à chaque interruption. 2h/jour évaporées. Un coût invisible mais massif.</p>
+      </div>
+      <div class="card" style="border-color:rgba(59,130,246,.2);">
+        <div class="caption" style="color:var(--blue-l);margin-bottom:.5rem;">La Solution</div>
+        <p class="body-md">Premier in-ear <strong style="color:#D0D0F0">neuro-adaptatif en boucle fermée.</strong> Sans équivalent sur le marché. Brevet défensif en cours.</p>
+      </div>
+      <div class="card" style="border-color:rgba(16,185,129,.15);">
+        <div class="caption" style="color:#34D399;margin-bottom:.5rem;">La Machine</div>
+        <p class="body-md">Acquisition <strong style="color:#D0D0F0">100% organique.</strong> CAC &lt;15€. LTV/CAC >30x. Smoke test validé. 8,1% de conversion réelle.</p>
+      </div>
+    </div>
+
+    <div class="cta-box anim anim-d4">
+      <div class="caption" style="color:var(--blue);margin-bottom:.6rem;">L'Opportunité · Tour Pre-Seed</div>
+      <p class="body-lg" style="margin-bottom:1rem;">Nous levons actuellement pour financer le <strong style="color:#fff">passage à l'échelle industrielle</strong> (manufacturing des 500 premières unités) et accélérer notre roadmap logicielle et data.</p>
+      <div style="display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;">
+        <span class="pill pill--green">800 inscrits qualifiés</span>
+        <span class="pill">65 acomptes versés</span>
+        <span class="pill pill--violet">Test clinique validé</span>
+        <span class="pill">Fenêtre 18–24 mois</span>
+      </div>
+      <div class="div-line" style="margin:1rem 0;"></div>
+      <p style="font-family:var(--mono);font-size:.72rem;color:var(--dim);letter-spacing:.06em;">
+        Rejoignez-nous pour construire l'infrastructure technologique de la régulation de l'attention.
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+
+<!-- ── NAVIGATION ── -->
+<div id="nav">
+  <button id="btn-prev" title="Précédent (←)">‹</button>
+  <div class="nav-progress" id="nav-dots"></div>
+  <button id="btn-next" title="Suivant (→)">›</button>
+  <div class="nav-label" id="nav-label">01 / 15</div>
+</div>
+
+<div id="hint">← → pour naviguer · Espace pour avancer</div>
+
+<script>
+const TOTAL = 15;
+let cur = 1;
+
+function goTo(n) {
+  n = Math.max(1, Math.min(TOTAL, n));
+  document.querySelector('.slide.active')?.classList.remove('active');
+  document.getElementById('s' + n).classList.add('active');
+  cur = n;
+  document.getElementById('nav-label').textContent = String(n).padStart(2,'0') + ' / ' + TOTAL;
+  document.querySelectorAll('.nav-dot').forEach((d,i) => d.classList.toggle('on', i === n-1));
+}
+
+// Build dots
+const dotsEl = document.getElementById('nav-dots');
+for (let i = 1; i <= TOTAL; i++) {
+  const d = document.createElement('div');
+  d.className = 'nav-dot' + (i===1?' on':'');
+  d.title = 'Slide ' + i;
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+}
+
+document.getElementById('btn-prev').addEventListener('click', () => goTo(cur-1));
+document.getElementById('btn-next').addEventListener('click', () => goTo(cur+1));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') goTo(cur+1);
+  if (e.key === 'ArrowLeft') goTo(cur-1);
+});
+
+// Touch swipe
+let tx = 0;
+document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) goTo(dx < 0 ? cur+1 : cur-1);
+});
+
+// Fullscreen on F key
+document.addEventListener('keydown', e => {
+  if (e.key === 'f' || e.key === 'F') {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+});
+</script>
+</body>
+</html>
